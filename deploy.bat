@@ -46,10 +46,8 @@ echo [2/3] Commit edilir...
 git commit -m "%MESSAGE%"
 if errorlevel 1 (
     echo.
-    echo [QEYD] Commit alinmadi. Ola biler deyisiklik yoxdur.
-    echo Eger deyisiklik yoxdursa, bu normaldir.
-    pause
-    exit /b 0
+    echo [QEYD] Yeni commit alinmadi. Ola biler deyisiklik yoxdur.
+    echo Buna baxmayaraq local-da gozleyen commit varsa push olunacaq.
 )
 
 echo.
