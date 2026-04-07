@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angel Music Hall | Restoran Menyu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="header">
+        <nav class="navbar container">
+            <!-- Logo silinsə də, menyunun əvvəlki balansını qorumaq üçün boşluq bloku -->
+            <div class="nav-logo-placeholder" aria-hidden="true"></div>
+            <ul class="nav-links">
+                <li><a href="#home">Əsas Səhifə</a></li>
+                <li><a href="#menu">Menyu</a></li>
+                <li><a href="#about">Haqqımızda</a></li>
+                <li><a href="#contact">Əlaqə</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <div class="hero-brand">
+                    <img src="Images/Logo/IMG-20260406-WA0004.jpg" alt="Angel Music Hall Logo" class="hero-brand-logo">
+                    <span class="venue-name">ANGEL MUSIC HALL</span>
+                </div>
+                <h1>Ləzzətin Əsl Ünvanı</h1>
+                <p>Nəfis təamlar, gözəl ab-hava və unudulmaz təcrübə. Damaq dadınıza uyğun yeməkləri kəşf edin.</p>
+                <a href="#menu" class="btn">Menyuya Baxın</a>
+            </div>
+        </section>
+
+        <section id="menu" class="menu-section container">
+            <div class="section-title">
+                <h2>Menyumuz</h2>
+                <p>Ən təzə inqrediyentlərlə hazırlanan yeməklərimizdən zövq alın</p>
+            </div>
+            
+            <div class="filters" id="filters">
+                <!-- Filters will be generated dynamically via JS -->
+            </div>
+
+            <div class="menu-grid" id="menu-grid">
+                <!-- Menu items will be generated dynamically via JS -->
+            </div>
+        </section>
+    </main>
+
+    <footer id="about">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <a href="#" class="logo" style="margin-bottom: 1.5rem;">
+                    <img src="Images/Logo/IMG-20260406-WA0004.jpg" alt="Logo" class="site-logo">
+                </a>
+                <p>Ən yüksək keyfiyyətli xidmət və müasir dadların harmoniyası. Hər yemək xüsusi hazırlanır.</p>
+            </div>
+            <div class="footer-col" id="contact">
+                <h3>Əlaqə</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Bakı şəh., Nizami küç. 10</p>
+                <!-- Telefon nömrəsinə klik ediləndə avtomatik zəng pəncərəsi açılır -->
+                <p>
+                    <i class="fas fa-phone"></i>
+                    <a href="tel:+994509007273" class="contact-link">+994 50 900 72 73</a>
+                </p>
+                <!-- E-poçta klikdə istifadəçinin mail proqramı açılır -->
+                <p>
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:info@angelmusichall.az" class="contact-link">info@angelmusichall.az</a>
+                </p>
+                <!-- Sosial şəbəkələr və WhatsApp üçün qısa yollar -->
+                <div class="social-row">
+                    <!-- Buradakı linkləri öz rəsmi hesablarınıza uyğun dəyişə bilərsiniz -->
+                    <a href="https://wa.me/994509007273" target="_blank" class="social-btn whatsapp" aria-label="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="https://instagram.com/angelmusichall" target="_blank" class="social-btn instagram" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://tiktok.com/@angelmusichall" target="_blank" class="social-btn tiktok" aria-label="TikTok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>İş Saatları</h3>
+                <p>Bazar ertəsi - Cümə: 10:00 - 23:00</p>
+                <p>Şənbə - Bazar: 09:00 - 00:00</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ANGEL MUSIC HALL. Bütün hüquqlar qorunur.</p>
+            <p class="signature">
+                <i class="fas fa-pen-nib"></i>
+                <span>By: Murad Aliyev</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Səhifəni aşağı sürüşəndə görünən "yuxarı qalx" ox düyməsi -->
+    <button id="scroll-top-btn" class="scroll-top-btn" aria-label="Yuxarı qalx">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Sağ altda sabit qalan REZERV düyməsi -->
+    <a href="https://wa.me/994509007273" target="_blank" class="reserve-btn" aria-label="WhatsApp ilə rezerv et">
+        <i class="fab fa-whatsapp"></i>
+        <span>REZERV</span>
+    </a>
+
+    <!-- Modal -->
+    <div id="food-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-body">
+                <img id="modal-img" src="" alt="Yemək şəkli">
+                <div class="modal-info">
+                    <h2 id="modal-title"></h2>
+                    <span id="modal-category" class="category-tag"></span>
+                    <h3 id="modal-price" class="modal-price"></h3>
+                    <p id="modal-desc"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Əsas menyu loqikasını işlədən JavaScript faylı -->
+    <script src="script.js"></script>
+</body>
+</html>
