@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Kod Generator | Angel Music Hall</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- QR Code Library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #000000;
+            color: #E5E2DF;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: #111111;
+            border: 1px solid #D4AF37;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.15);
+            text-align: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .logo img {
+            border-radius: 5px;
+            max-height: 80px;
+            max-width: 100%;
+            object-fit: contain;
+        }
+        
+        .logo h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: #E5E2DF;
+        }
+        
+        h2 {
+            font-size: 20px;
+            color: #E5E2DF;
+            margin-bottom: 20px;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+        }
+        
+        .input-group label {
+            display: block;
+            text-align: left;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #8E8A86;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 14px 18px;
+            background: #000000;
+            color: #E5E2DF;
+            border: 2px solid #8E8A86;
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #D4AF37;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, #A67C00, #D4AF37, #E0C15A);
+            color: #000000;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 25px;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+        
+        #qrcode {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+        
+        #qrcode img {
+            border-radius: 10px;
+        }
+        
+        .download-btns {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .download-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #D4AF37;
+            background: transparent;
+            color: #D4AF37;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .download-btn:hover {
+            background: linear-gradient(90deg, #A67C00, #D4AF37, #E0C15A);
+            border-color: transparent;
+            color: #000000;
+        }
+        
+        .info-box {
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid #D4AF37;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 25px;
+            text-align: left;
+        }
+        
+        .info-box h4 {
+            color: #D4AF37;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .info-box ol {
+            color: #8E8A86;
+            font-size: 13px;
+            padding-left: 20px;
+        }
+        
+        .info-box li {
+            margin-bottom: 5px;
+        }
+        
+        .current-url {
+            background: rgba(142, 138, 134, 0.1);
+            border: 1px solid #8E8A86;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #C9C5C1;
+            word-break: break-all;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                color: black;
+                padding: 0;
+            }
+            
+            .container {
+                background: white;
+                border: none;
+                box-shadow: none;
+                padding: 20px;
+            }
+            
+            .input-group, .btn, .download-btns, .info-box, .current-url {
+                display: none;
+            }
+            
+            #qrcode {
+                background: white;
+                padding: 0;
+            }
+            
+            .print-header {
+                display: block !important;
+                text-align: center;
+                margin-bottom: 20px;
+            }
+        }
+        
+        .print-header {
+            display: none;
+        }
+        
+        .print-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: #000000;
+            margin-bottom: 5px;
+        }
+        
+        .print-header p {
+            color: #333;
+            font-size: 14px;
+        }
+    </style>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <img src="images/logo/IMG-20260406-WA0004.jpg" alt="Angel Music Hall Logo">
+            <h1>Angel Music Hall</h1>
+        </div>
+        
+        <h2>📱 QR Kod Generator</h2>
+        
+        <div class="input-group">
+            <label for="urlInput">Menyu URL-i:</label>
+            <input type="url" id="urlInput" placeholder="https://username.github.io/Jasmin">
+        </div>
+        
+        <button class="btn" onclick="generateQR()">
+            <i class="fas fa-qrcode"></i> QR Kod Yarat
+        </button>
+        
+        <div id="qrcode"></div>
+        
+        <div class="print-header">
+            <h2>Angel Music Hall</h2>
+            <p>Menyuya baxmaq üçün skan edin</p>
+        </div>
+        
+        <div class="download-btns hidden" id="downloadBtns">
+            <button class="download-btn" onclick="downloadQR()">
+                <i class="fas fa-download"></i> Yüklə
+            </button>
+            <button class="download-btn" onclick="window.print()">
+                <i class="fas fa-print"></i> Çap Et
+            </button>
+        </div>
+        
+        <div class="current-url" id="currentUrl">
+            <strong>Hazırki URL:</strong> <span id="displayUrl">URL daxil edin</span>
+        </div>
+        
+        <div class="info-box">
+            <h4>📋 İstifadə Qaydası:</h4>
+            <ol>
+                <li>GitHub Pages URL-ni daxil edin</li>
+                <li>"QR Kod Yarat" düyməsini basın</li>
+                <li>QR kodu yükləyin və ya çap edin</li>
+                <li>Stolların üstünə yapışdırın</li>
+                <li>Müştərilər kamera ilə skan edəcək!</li>
+            </ol>
+        </div>
+    </div>
+    
+    <script>
+        let qrcode = null;
+        
+        // Səhifə yüklənəndə cari URL-i göstər
+        document.addEventListener('DOMContentLoaded', function() {
+            // Əgər GitHub Pages-dədirsə, avtomatik URL-i doldur
+            const currentUrl = window.location.href.replace('qr-generator.html', '');
+            if (currentUrl.includes('github.io')) {
+                document.getElementById('urlInput').value = currentUrl;
+                document.getElementById('displayUrl').textContent = currentUrl;
+            }
+        });
+        
+        function generateQR() {
+            const url = document.getElementById('urlInput').value.trim();
+            
+            if (!url) {
+                alert('Zəhmət olmasa URL daxil edin!');
+                return;
+            }
+            
+            // URL formatını yoxla
+            if (!url.startsWith('http://') && !url.startsWith('https://')) {
+                alert('URL "http://" və ya "https://" ilə başlamalıdır!');
+                return;
+            }
+            
+            // Köhnə QR kodu təmizlə
+            const qrcodeDiv = document.getElementById('qrcode');
+            qrcodeDiv.innerHTML = '';
+            
+            // Yeni QR kod yarat
+            qrcode = new QRCode(qrcodeDiv, {
+                text: url,
+                width: 250,
+                height: 250,
+                colorDark: "#000000",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+            
+            // URL-i göstər
+            document.getElementById('displayUrl').textContent = url;
+            
+            // Yükləmə düymələrini göstər
+            document.getElementById('downloadBtns').classList.remove('hidden');
+        }
+        
+        function downloadQR() {
+            const qrcodeDiv = document.getElementById('qrcode');
+            const img = qrcodeDiv.querySelector('img');
+            
+            if (!img) {
+                alert('Əvvəlcə QR kod yaradın!');
+                return;
+            }
+            
+            // Canvas yaradıb şəkli əlavə et
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            const padding = 40;
+            
+            canvas.width = 330;
+            canvas.height = 400;
+            
+            // Qara fon
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Başlıq
+            ctx.fillStyle = '#D4AF37';
+            ctx.font = 'bold 24px Playfair Display, serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Angel Music Hall', canvas.width / 2, 35);
+            
+            // Alt yazı
+            ctx.fillStyle = '#C9C5C1';
+            ctx.font = '14px Montserrat, sans-serif';
+            ctx.fillText('Menyuya baxmaq üçün skan edin', canvas.width / 2, 55);
+            
+            // QR kodu əlavə et
+            const qrImg = new Image();
+            qrImg.onload = function() {
+                ctx.drawImage(qrImg, padding, 70, 250, 250);
+                
+                // Yüklə
+                const link = document.createElement('a');
+                link.download = 'angel-music-hall-qr-kod.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            };
+            qrImg.src = img.src;
+        }
+        
+        // Enter düyməsi ilə QR kod yarat
+        document.getElementById('urlInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                generateQR();
+            }
+        });
+    </script>
+</body>
+</html>

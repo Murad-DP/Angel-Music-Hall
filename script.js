@@ -20,24 +20,32 @@ let menuData = [];
 // ================================
 const rawMenuData = {
     "Əsas": [
-        {
-            name: "Yarpaq Dolması",
-            price: "12.00 ₼",
-            desc: "Təzə üzüm yarpağında quzu əti, düyü və xüsusi ədviyyatlarla hazırlanmış ənənəvi dolma. Qatıq ilə təqdim olunur.",
-            img: "https://images.unsplash.com/photo-1628294895950-9805252327bc?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
-        },
-        {
-            name: "Şah Plov",
-            price: "25.00 ₼",
-            desc: "Xırtıldayan lavaş içərisində uzun düyü, kənd çolpası, şabalıd, kişmiş və ərik qurusu.",
-            img: "https://plus.unsplash.com/premium_photo-1694141253763-209b4c8f8ace?auto=format&fit=crop&q=80&w=800"
-        },
-        {
-            name: "Tikə Kabab",
-            price: "14.00 ₼",
-            desc: "Közdə qızardılmış təzə quzu əti, soğan və sumaqla birlikdə.",
-            img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
-        }
+        { name: "Lülə", price: "7.00 ₼", desc: "Lülə kababı.", img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80" },
+        { name: "Tikə", price: "7.00 ₼", desc: "Tikə kababı.", img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80" },
+        { name: "Toyuq", price: "5.00 ₼", desc: "Toyuq kababı.", img: "https://images.unsplash.com/photo-1518492104633-130d0cc84637?auto=format&fit=crop&w=800&q=80" },
+        { name: "İçalat", price: "6.00 ₼", desc: "İçalat kababı.", img: "https://images.unsplash.com/photo-1544025162-d7669426597?auto=format&fit=crop&w=800&q=80" },
+        { name: "Tərəvəz", price: "1.00 ₼", desc: "Manqal tərəvəzi.", img: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80" },
+        { name: "Külləmə", price: "0.50 ₼", desc: "Külləmə.", img: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80" }, { name: "Kənd Çolpası", price: "22.00 ₼", desc: "Sacda bişirilən kənd çolpası.", img: "https://images.unsplash.com/photo-1604908554165-5c2e54f2a2c8?auto=format&fit=crop&w=800&q=80" },
+        { name: "Can Əti", price: "28.00 ₼", desc: "Sacda xüsusi hazırlanmış can əti.", img: "https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=80" },
+        { name: "Qarışıq", price: "25.00 ₼", desc: "Qarışıq sac yeməyi (ət və tərəvəz).", img: "https://images.unsplash.com/photo-1544025162-d7669426597?auto=format&fit=crop&w=800&q=80" },
+        { name: "Quzu", price: "22.00 ₼", desc: "Quzu əti ilə sac yeməyi.", img: "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=800&q=80" },
+        { name: "Toyuq", price: "18.00 ₼", desc: "Toyuq əti ilə sac yeməyi.", img: "https://images.unsplash.com/photo-1518492104633-130d0cc84637?auto=format&fit=crop&w=800&q=80" },
+        { name: "Tabaka", price: "16.00 ₼", desc: "Tabaka toyuğu.", img: "https://images.unsplash.com/photo-1518492104633-130d0cc84637?auto=format&fit=crop&w=800&q=80" },
+        { name: "Toyuq Çığırtması", price: "16.00 ₼", desc: "Ənənəvi toyuq çığırtması.", img: "https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=800&q=80" },
+        { name: "Toyuq (Qaymaqlı)", price: "7.00 ₼", desc: "Qaymaqlı sousda toyuq yeməyi.", img: "https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=800&q=80" },
+        { name: "Can Əti (Qaymaqlı)", price: "10.00 ₼", desc: "Qaymaqlı sousda can əti.", img: "https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=80" },
+        { name: "Can Əti (Vişnəli)", price: "10.00 ₼", desc: "Vişnə sousu ilə can əti.", img: "https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=80" },
+        { name: "Yarpaq Dolması", price: "5.00 ₼", desc: "Yarpaq dolması.", img: "https://images.unsplash.com/photo-1628294895950-9805252327bc?auto=format&fit=crop&w=800&q=80" },
+        { name: "Kələm Dolması", price: "5.00 ₼", desc: "Kələm dolması.", img: "https://images.unsplash.com/photo-1628294895950-9805252327bc?auto=format&fit=crop&w=800&q=80" },
+        { name: "Kükü", price: "4.00 ₼", desc: "Yaşıl kükü.", img: "https://images.unsplash.com/photo-1607532941433-304659e8198a?auto=format&fit=crop&w=800&q=80" },
+        { name: "Pomidor Yumurta", price: "4.00 ₼", desc: "Pomidor-yumurta yeməyi.", img: "https://images.unsplash.com/photo-1582169296194-e4d644c48063?auto=format&fit=crop&w=800&q=80" },
+        { name: "Kefli Beçə", price: "23.00 ₼", desc: "Xüsusi reseptli kefli beçə.", img: "https://images.unsplash.com/photo-1604908554165-5c2e54f2a2c8?auto=format&fit=crop&w=800&q=80" },
+        { name: "Langet", price: "8.00 ₼", desc: "Dana ətindən langet.", img: "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80" },
+        { name: "Tşonka", price: "7.00 ₼", desc: "Ev üsulu tşonka.", img: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=800&q=80" },
+        { name: "Şirəli Dana", price: "7.00 ₼", desc: "Şirəli dana əti.", img: "https://images.unsplash.com/photo-1544025162-d7669426597?auto=format&fit=crop&w=800&q=80" },
+        { name: "Salyanka", price: "7.00 ₼", desc: "Salyanka isti yeməyi.", img: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80" },
+        { name: "Piti", price: "8.00 ₼", desc: "Ənənəvi piti.", img: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80" },
+        { name: "Nar (Qovurma)", price: "9.00 ₼", desc: "Nar dənələri ilə qovurma.", img: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=800&q=80" }
     ],
     "Sac Yeməkləri": [
         { name: "Kənd Çolpası", price: "22.00 ₼", desc: "Sacda bişirilən kənd çolpası.", img: "https://images.unsplash.com/photo-1604908554165-5c2e54f2a2c8?auto=format&fit=crop&w=800&q=80" },
